@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Smart Path - Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#fde2e8,#eef3ff);
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+nav{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 80px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.logo{
+    font-size:38px;
+    font-weight:800;
+}
+
+.smart{
+    color:#ff4d7d;
+}
+
+.path{
+    color:#5c5cff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+/* PAGE */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto;
+}
+
+.heading{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.heading h1{
+    font-size:55px;
+    font-weight:800;
+}
+
+.gradient{
+    background:linear-gradient(to right,#ff4d7d,#7c3aed);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.heading p{
+    color:#666;
+    margin-top:10px;
+}
+
+/* SETTINGS GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(400px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.8);
+    padding:30px;
+    border-radius:30px;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+.card h2{
+    margin-bottom:20px;
+    font-size:26px;
+}
+
+/* INPUTS */
+
+.setting{
+    margin-bottom:22px;
+}
+
+.setting label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.setting input,
+.setting select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#f4f4f4;
+    font-size:15px;
+}
+
+.toggle{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+}
+
+.switch{
+    position:relative;
+    width:55px;
+    height:28px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    background:#ccc;
+    border-radius:50px;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    transition:.3s;
+}
+
+.slider:before{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:22px;
+    left:3px;
+    bottom:3px;
+    background:white;
+    border-radius:50%;
+    transition:.3s;
+}
+
+input:checked + .slider{
+    background:#7c3aed;
+}
+
+input:checked + .slider:before{
+    transform:translateX(27px);
+}
+
+/* BUTTONS */
+
+.btn-container{
+    text-align:center;
+    margin-top:40px;
+}
+
+.btn{
+    border:none;
+    padding:16px 35px;
+    border-radius:50px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+    margin:10px;
+}
+
+.save{
+    background:
+    linear-gradient(to right,#ff4d7d,#7c3aed);
+    color:white;
+}
+
+.reset{
+    background:#ddd;
+}
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    gap:20px;
+    padding:20px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.heading h1{
+    font-size:40px;
+}
+
+.grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<span class="smart">Smart</span>
+<span class="path">Path</span>
+</div>
+
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="Dashboard.html">Dashboard</a></li>
+<li><a href="Location.html">Location</a></li>
+<li><a href="Settings.html">Settings</a></li>
+<li><a href="Notification.html">Notification</a></li>
+</ul>
+
+</nav>
+
+<div class="container">
+
+<div class="heading">
+<h1>
+Smart <span class="gradient">Settings</span>
+</h1>
+<p>
+Customize your Smart Path experience
+</p>
+</div>
+
+<div class="grid">
+
+<!-- PROFILE -->
+
+<div class="card">
+
+<h2>👤 Profile Settings</h2>
+
+<div class="setting">
+<label>Name</label>
+<input type="text" id="username">
+</div>
+
+<div class="setting">
+<label>Email</label>
+<input type="email" id="email">
+</div>
+
+<div class="setting">
+<label>Distance Unit</label>
+<select id="distanceUnit">
+<option value="KM">Kilometers</option>
+<option value="Miles">Miles</option>
+</select>
+</div>
+
+</div>
+
+<!-- APP SETTINGS -->
+
+<div class="card">
+
+<h2>⚙ App Preferences</h2>
+
+<div class="toggle">
+<span>Enable Notifications</span>
+
+<label class="switch">
+<input type="checkbox" id="notifications">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="toggle">
+<span>Auto Location Tracking</span>
+
+<label class="switch">
+<input type="checkbox" id="locationTracking">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="setting">
+<label>Route Preference</label>
+
+<select id="routePreference">
+<option value="Fastest">
+Fastest Route
+</option>
+
+<option value="Safest">
+Safest Route
+</option>
+
+<option value="Eco">
+Eco Friendly
+</option>
+</select>
+
+</div>
+
+<div class="toggle">
+<span>Air Quality Alerts</span>
+
+<label class="switch">
+<input type="checkbox" id="aqiAlerts">
+<span class="slider"></span>
+</label>
+</div>
+
+</div>
+
+</div>
+
+<div class="btn-container">
+
+<button
+class="btn save"
+onclick="saveSettings()">
+Save Settings
+</button>
+
+<button
+class="btn reset"
+onclick="resetSettings()">
+Reset Defaults
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const defaults = {
+
+username:"Smart User",
+email:"user@smartpath.com",
+distanceUnit:"KM",
+notifications:true,
+locationTracking:true,
+routePreference:"Fastest",
+aqiAlerts:true
+
+};
+
+function loadSettings(){
+
+const settings =
+JSON.parse(
+localStorage.getItem(
+"smartPathSettings"
+)
+) || defaults;
+
+document.getElementById(
+"username"
+).value =
+settings.username;
+
+document.getElementById(
+"email"
+).value =
+settings.email;
+
+document.getElementById(
+"distanceUnit"
+).value =
+settings.distanceUnit;
+
+document.getElementById(
+"notifications"
+).checked =
+settings.notifications;
+
+document.getElementById(
+"locationTracking"
+).checked =
+settings.locationTracking;
+
+document.getElementById(
+"routePreference"
+).value =
+settings.routePreference;
+
+document.getElementById(
+"aqiAlerts"
+).checked =
+settings.aqiAlerts;
+
+}
+
+function saveSettings(){
+
+const settings = {
+
+username:
+document.getElementById(
+"username"
+).value,
+
+email:
+document.getElementById(
+"email"
+).value,
+
+distanceUnit:
+document.getElementById(
+"distanceUnit"
+).value,
+
+notifications:
+document.getElementById(
+"notifications"
+).checked,
+
+locationTracking:
+document.getElementById(
+"locationTracking"
+).checked,
+
+routePreference:
+document.getElementById(
+"routePreference"
+).value,
+
+aqiAlerts:
+document.getElementById(
+"aqiAlerts"
+).checked
+
+};
+
+localStorage.setItem(
+"smartPathSettings",
+JSON.stringify(settings)
+);
+
+alert("Settings Saved!");
+
+}
+
+function resetSettings(){
+
+localStorage.removeItem(
+"smartPathSettings"
+);
+
+loadSettings();
+
+alert("Settings Reset!");
+
+}
+
+loadSettings();
+
+</script>
+
+</body>
+</html>

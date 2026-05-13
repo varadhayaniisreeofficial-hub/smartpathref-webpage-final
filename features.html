@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Path - Explore Features</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7ff;
+    overflow-x:hidden;
+    color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 6%;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(14px);
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.back-btn{
+    padding:12px 28px;
+
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    width:100%;
+    min-height:70vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:160px 20px 100px;
+
+    position:relative;
+
+    background:
+    linear-gradient(135deg,#ffffff,#eef2ff);
+}
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    background:#ff4d6d;
+
+    border-radius:50%;
+
+    top:-120px;
+    left:-120px;
+
+    filter:blur(120px);
+
+    opacity:0.22;
+}
+
+.hero::after{
+    content:"";
+
+    position:absolute;
+
+    width:400px;
+    height:400px;
+
+    background:#3a86ff;
+
+    border-radius:50%;
+
+    bottom:-120px;
+    right:-120px;
+
+    filter:blur(120px);
+
+    opacity:0.18;
+}
+
+.hero-content{
+    max-width:1000px;
+    position:relative;
+    z-index:5;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,80px);
+    line-height:1.2;
+    margin-bottom:25px;
+    color:#111827;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    font-size:clamp(16px,2vw,22px);
+    line-height:1.9;
+    color:#555;
+
+    max-width:850px;
+    margin:auto;
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+    padding:100px 7%;
+}
+
+.features-title{
+    text-align:center;
+
+    font-size:clamp(36px,5vw,56px);
+
+    margin-bottom:70px;
+
+    color:#111827;
+}
+
+.feature-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.feature-card{
+    background:white;
+
+    padding:40px 32px;
+
+    border-radius:28px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.07);
+
+    transition:0.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.feature-card::before{
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:6px;
+
+    top:0;
+    left:0;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+}
+
+.feature-card:hover{
+    transform:translateY(-12px);
+}
+
+.feature-icon{
+    font-size:52px;
+    margin-bottom:20px;
+}
+
+.feature-card h2{
+    font-size:28px;
+    margin-bottom:18px;
+    color:#7b2cbf;
+}
+
+.feature-card p{
+    color:#555;
+    line-height:1.9;
+    font-size:15px;
+}
+
+/* ================= EXTRA SECTION ================= */
+
+.extra{
+    padding:100px 7%;
+    background:white;
+}
+
+.extra-box{
+    background:
+    linear-gradient(135deg,#ff4d6d,#7b2cbf,#3a86ff);
+
+    color:white;
+
+    border-radius:35px;
+
+    padding:60px 40px;
+
+    text-align:center;
+
+    box-shadow:0 15px 40px rgba(123,44,191,0.25);
+}
+
+.extra-box h2{
+    font-size:clamp(34px,5vw,58px);
+    margin-bottom:25px;
+}
+
+.extra-box p{
+    max-width:900px;
+    margin:auto;
+
+    line-height:2;
+
+    font-size:18px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#111827;
+
+    color:white;
+
+    text-align:center;
+
+    padding:60px 20px;
+}
+
+footer p{
+    color:#d1d5db;
+    margin:10px 0;
+    line-height:1.8;
+}
+
+.footer-links{
+    margin-top:20px;
+
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#ff4d6d;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:#3a86ff;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .hero{
+        padding-top:220px;
+    }
+
+    .extra-box{
+        padding:45px 25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        Smart Path
+    </div>
+
+    <button class="back-btn"
+    onclick="window.location.href='home.html'">
+
+        ← Back Home
+
+    </button>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Explore Powerful
+            <span>Smart Features</span>
+        </h1>
+
+        <p>
+            Smart Path combines intelligent navigation,
+            live monitoring, environmental awareness,
+            and modern analytics into one smart mobility platform
+            designed for safer and smarter journeys.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <h2 class="features-title">
+        Core Features
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🚗</div>
+
+            <h2>Live Vehicle Speed</h2>
+
+            <p>
+                Monitor vehicle speed in real-time with
+                dynamic updates that help users track
+                travel performance and improve safety.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🌫️</div>
+
+            <h2>Air Quality Tracking</h2>
+
+            <p>
+                Smart Path monitors AQI levels and helps
+                users choose cleaner and healthier travel routes
+                with environmental awareness.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📍</div>
+
+            <h2>Smart Route Optimization</h2>
+
+            <p>
+                Calculate travel distance, estimate travel time,
+                and optimize routes for smoother and faster journeys.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h2>Analytics Dashboard</h2>
+
+            <p>
+                Elegant and responsive dashboard design
+                displays live journey analytics
+                with modern interactive visuals.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🔔</div>
+
+            <h2>Smart Alerts</h2>
+
+            <p>
+                Receive notifications about traffic,
+                air quality conditions,
+                and route updates during travel.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📱</div>
+
+            <h2>Responsive Design</h2>
+
+            <p>
+                Fully optimized for both laptop and mobile devices
+                with smooth layouts and adaptive components.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= EXTRA SECTION ================= -->
+
+<section class="extra">
+
+    <div class="extra-box">
+
+        <h2>
+            Why Choose Smart Path?
+        </h2>
+
+        <p>
+            Smart Path is built to deliver smarter transportation
+            experiences by combining real-time vehicle monitoring,
+            intelligent navigation, environmental insights,
+            and modern analytics into one seamless platform.
+            The system focuses on safety, efficiency,
+            sustainability, and user-friendly interaction.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026 Smart Path. All rights reserved.
+    </p>
+
+    <p>
+        Innovating smarter mobility solutions for a better tomorrow.
+    </p>
+
+    <p>
+        Your trusted partner in smart and sustainable navigation.
+    </p>
+
+    <div class="footer-links">
+
+        <a href="#">Privacy Policy</a>
+
+        <a href="#">Terms of Service</a>
+
+        <a href="#">Contact Us</a>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

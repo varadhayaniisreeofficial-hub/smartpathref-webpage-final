@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Path Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7ff;
+    overflow-x:hidden;
+    color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 6%;
+
+    background:rgba(255,255,255,0.75);
+
+    backdrop-filter:blur(14px);
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.refresh-btn{
+    padding:14px 30px;
+
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.refresh-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:100%;
+    min-height:100vh;
+
+    padding:140px 6% 60px;
+
+    position:relative;
+}
+
+/* Glow */
+
+.container::before{
+    content:"";
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    background:#ff4d6d;
+
+    border-radius:50%;
+
+    top:-100px;
+    left:-100px;
+
+    filter:blur(130px);
+
+    opacity:0.18;
+}
+
+.container::after{
+    content:"";
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    background:#3a86ff;
+
+    border-radius:50%;
+
+    bottom:-100px;
+    right:-100px;
+
+    filter:blur(130px);
+
+    opacity:0.16;
+}
+
+/* ================= TITLE ================= */
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+
+    position:relative;
+    z-index:5;
+}
+
+.title h1{
+    font-size:clamp(40px,6vw,70px);
+    margin-bottom:15px;
+}
+
+.title span{
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.title p{
+    color:#555;
+    font-size:18px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:30px;
+
+    position:relative;
+    z-index:5;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:rgba(255,255,255,0.78);
+
+    backdrop-filter:blur(12px);
+
+    padding:35px;
+
+    border-radius:30px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.07);
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:6px;
+
+    top:0;
+    left:0;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+}
+
+.icon{
+    font-size:52px;
+    margin-bottom:18px;
+}
+
+.card h2{
+    color:#7b2cbf;
+    margin-bottom:18px;
+    font-size:28px;
+}
+
+input{
+    width:100%;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    border:2px solid #e5e7eb;
+
+    margin-bottom:15px;
+
+    font-size:15px;
+
+    outline:none;
+}
+
+input:focus{
+    border-color:#7b2cbf;
+}
+
+.set-btn{
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    margin-bottom:18px;
+
+    transition:0.3s;
+}
+
+.set-btn:hover{
+    transform:translateY(-3px);
+}
+
+.value{
+    font-size:42px;
+    font-weight:700;
+
+    margin-top:10px;
+    margin-bottom:8px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.status{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.description{
+    color:#666;
+    line-height:1.8;
+}
+
+/* ================= MAP ================= */
+
+.map-box{
+    margin-top:50px;
+
+    background:white;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+
+    position:relative;
+    z-index:5;
+}
+
+iframe{
+    width:100%;
+    height:500px;
+    border:none;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+
+    padding:30px;
+
+    color:#666;
+
+    position:relative;
+    z-index:5;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .container{
+        padding-top:180px;
+    }
+
+    .value{
+        font-size:34px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        Smart Path
+    </div>
+
+    <button class="refresh-btn" onclick="refreshData()">
+        Refresh Data
+    </button>
+
+</nav>
+
+<!-- ================= MAIN ================= -->
+
+<section class="container">
+
+    <div class="title">
+
+        <h1>
+            Smart <span>Vehicle Dashboard</span>
+        </h1>
+
+        <p>
+            Live speed monitoring, AQI tracking and Google Maps directions.
+        </p>
+
+    </div>
+
+    <div class="dashboard">
+
+        <!-- ================= JOURNEY CARD ================= -->
+
+        <div class="card">
+
+            <div class="icon">📍</div>
+
+            <h2>Journey Details</h2>
+
+            <input
+            type="text"
+            id="currentLocation"
+            placeholder="Enter Current Location">
+
+            <input
+            type="text"
+            id="destination"
+            placeholder="Enter Destination">
+
+            <button
+            class="set-btn"
+            onclick="startJourney()">
+
+                Start Journey
+
+            </button>
+
+            <p class="description">
+                Enter source and destination to get route directions.
+            </p>
+
+        </div>
+
+        <!-- ================= SPEED CARD ================= -->
+
+        <div class="card">
+
+            <div class="icon">🚗</div>
+
+            <h2>Vehicle Speed</h2>
+
+            <input
+            type="number"
+            id="speedInput"
+            placeholder="Set speed limit"
+            oninput="updateSpeed()">
+
+            
+
+            <button
+            class="set-btn"
+            onclick="setSpeedLimit()">
+
+                Set Speed Limit
+
+            </button>
+
+            <div class="value" id="speedValue">
+                0 km/h
+            </div>
+
+            <div class="status" id="speedStatus">
+                Waiting...
+            </div>
+
+            <div class="status" id="limitStatus">
+                Safe Driving
+            </div>
+
+        </div>
+
+        <!-- ================= AQI CARD ================= -->
+
+        <div class="card">
+
+            <div class="icon">🌫️</div>
+
+            <h2>Air Quality Index</h2>
+
+            <div class="value" id="aqiValue">
+                AQI 0
+            </div>
+
+            <div class="status" id="aqiStatus">
+                Waiting...
+            </div>
+
+            <p class="description" id="locationText">
+                Location AQI Monitoring
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ================= GOOGLE MAP ================= -->
+
+    <div class="map-box">
+
+        <iframe
+        id="mapFrame"
+        src="https://maps.google.com/maps?q=Chennai&output=embed">
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Smart Path Dashboard | Smart Navigation System
+
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+/* ================= DEFAULT SPEED LIMIT ================= */
+
+let speedLimit = 80;
+
+/* ================= AQI DATA ================= */
+
+const locationAQI = {
+
+    "chennai":145,
+    "madurai":82,
+    "coimbatore":58,
+    "trichy":96,
+    "salem":132,
+    "tirunelveli":76,
+    "thoothukudi":118,
+    "vellore":88,
+    "erode":92,
+    "karur":104,
+    "namakkal":110,
+    "dindigul":72
+
+};
+
+/* ================= START JOURNEY ================= */
+
+function startJourney(){
+
+    let current =
+    document.getElementById("currentLocation").value;
+
+    let destination =
+    document.getElementById("destination").value;
+
+    if(current === "" || destination === ""){
+
+        alert("Please enter both locations");
+        return;
+
+    }
+
+    /* GOOGLE MAP DIRECTIONS */
+
+    document.getElementById("mapFrame").src =
+    "https://www.google.com/maps?q="
+    + current +
+    " to " +
+    destination +
+    "&output=embed";
+
+    /* AQI */
+
+    let currentLower =
+    current.toLowerCase();
+
+    let aqi =
+    locationAQI[currentLower] || 90;
+
+    document.getElementById("aqiValue")
+    .innerHTML =
+    "AQI " + aqi;
+
+    let quality = "";
+
+    if(aqi <= 50){
+
+        quality = "Good";
+
+    }
+
+    else if(aqi <= 100){
+
+        quality = "Moderate";
+
+    }
+
+    else if(aqi <= 150){
+
+        quality = "Average";
+
+    }
+
+    else if(aqi <= 200){
+
+        quality = "Bad";
+
+    }
+
+    else{
+
+        quality = "Very Bad";
+
+    }
+
+    document.getElementById("aqiStatus")
+    .innerHTML =
+    quality;
+
+    document.getElementById("locationText")
+    .innerHTML =
+    "Current Location : " + current;
+
+}
+
+/* ================= SET SPEED LIMIT ================= */
+
+function setSpeedLimit(){
+
+    let limit =
+    document.getElementById("speedLimitInput").value;
+
+    if(limit === ""){
+
+        alert("Enter speed limit");
+        return;
+
+    }
+
+    speedLimit = parseInt(limit);
+
+    alert(
+    "Speed Limit Set to "
+    + speedLimit +
+    " km/h");
+
+    updateSpeed();
+
+}
+
+/* ================= UPDATE SPEED ================= */
+
+function updateSpeed(){
+
+    let speed =
+    document.getElementById("speedInput").value;
+
+    if(speed === ""){
+
+        speed = 0;
+
+    }
+
+    document.getElementById("speedValue")
+    .innerHTML =
+    speed + " km/h";
+
+    /* SPEED STATUS */
+
+    let speedText = "";
+
+    if(speed <= 40){
+
+        speedText = "Low Speed";
+
+    }
+
+    else if(speed <= 80){
+
+        speedText = "Normal Speed";
+
+    }
+
+    else if(speed <= 100){
+
+        speedText = "High Speed";
+
+    }
+
+    else{
+
+        speedText = "Overspeed";
+
+    }
+
+    document.getElementById("speedStatus")
+    .innerHTML =
+    speedText;
+
+    /* SPEED LIMIT CHECK */
+
+    if(speed > speedLimit){
+
+        document.getElementById("limitStatus")
+        .innerHTML =
+        "⚠️ Speed Limit Exceeded";
+
+        document.getElementById("limitStatus")
+        .style.color =
+        "#ff4d6d";
+
+    }
+
+    else{
+
+        document.getElementById("limitStatus")
+        .innerHTML =
+        "✅ Safe Driving";
+
+        document.getElementById("limitStatus")
+        .style.color =
+        "#16a34a";
+
+    }
+
+}
+
+/* ================= REFRESH ================= */
+
+function refreshData(){
+
+    location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

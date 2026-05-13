@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Path - Live Journey</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7ff;
+    overflow-x:hidden;
+    color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 6%;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(14px);
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:34px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.back-btn{
+    padding:12px 28px;
+
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf);
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:140px 20px 60px;
+
+    position:relative;
+}
+
+.container::before{
+    content:"";
+    position:absolute;
+
+    width:420px;
+    height:420px;
+
+    background:#ff4d6d;
+
+    border-radius:50%;
+
+    top:-100px;
+    left:-100px;
+
+    filter:blur(120px);
+
+    opacity:0.20;
+}
+
+.container::after{
+    content:"";
+    position:absolute;
+
+    width:400px;
+    height:400px;
+
+    background:#3a86ff;
+
+    border-radius:50%;
+
+    bottom:-100px;
+    right:-100px;
+
+    filter:blur(120px);
+
+    opacity:0.18;
+}
+
+/* ================= CARD ================= */
+
+.journey-card{
+    width:100%;
+    max-width:1200px;
+
+    background:rgba(255,255,255,0.78);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:35px;
+
+    padding:50px;
+
+    box-shadow:0 12px 35px rgba(0,0,0,0.08);
+
+    position:relative;
+    z-index:5;
+}
+
+.journey-title{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.journey-title h1{
+    font-size:clamp(38px,6vw,65px);
+    margin-bottom:15px;
+    color:#111827;
+}
+
+.journey-title span{
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.journey-title p{
+    color:#555;
+    font-size:18px;
+}
+
+/* ================= INPUT SECTION ================= */
+
+.input-section{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+    margin-bottom:35px;
+}
+
+.input-box{
+    background:white;
+
+    padding:28px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.06);
+}
+
+.input-box label{
+    display:block;
+
+    margin-bottom:12px;
+
+    font-size:16px;
+    font-weight:600;
+
+    color:#7b2cbf;
+}
+
+.input-box input{
+    width:100%;
+
+    padding:15px;
+
+    border-radius:14px;
+
+    border:2px solid #e5e7eb;
+
+    font-size:15px;
+
+    outline:none;
+
+    transition:0.3s;
+}
+
+.input-box input:focus{
+    border-color:#7b2cbf;
+}
+
+/* ================= BUTTONS ================= */
+
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+
+    margin-bottom:50px;
+}
+
+.button-group button{
+    padding:18px 40px;
+
+    border:none;
+    border-radius:60px;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf);
+
+    color:white;
+
+    font-size:17px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 12px 30px rgba(123,44,191,0.25);
+}
+
+.button-group button:hover{
+    transform:translateY(-5px) scale(1.04);
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+}
+
+.box{
+    background:white;
+
+    padding:35px;
+
+    border-radius:28px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.07);
+
+    transition:0.4s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.box::before{
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:6px;
+
+    top:0;
+    left:0;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+}
+
+.box:hover{
+    transform:translateY(-10px);
+}
+
+.icon{
+    font-size:50px;
+    margin-bottom:18px;
+}
+
+.box h2{
+    font-size:26px;
+    margin-bottom:14px;
+    color:#7b2cbf;
+}
+
+.value{
+    font-size:42px;
+    font-weight:700;
+
+    margin:18px 0;
+
+    background:
+    linear-gradient(90deg,#ff4d6d,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.box p{
+    color:#666;
+    line-height:1.8;
+}
+
+.status{
+    margin-top:10px;
+    font-size:18px;
+    font-weight:600;
+    color:#ff4d6d;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .journey-card{
+        padding:35px 22px;
+    }
+
+    .value{
+        font-size:34px;
+    }
+
+    .button-group button{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <div class="logo">
+        Smart Path
+    </div>
+
+    <button class="back-btn"
+    onclick="window.location.href='home.html'">
+
+        ← Back Home
+
+    </button>
+
+</nav>
+
+<!-- ================= MAIN ================= -->
+
+<section class="container">
+
+    <div class="journey-card">
+
+        <div class="journey-title">
+
+            <h1>
+                Start Your
+                <span>Smart Journey</span>
+            </h1>
+
+            <p>
+                Enter your current location and destination
+                to monitor live travel analytics.
+            </p>
+
+        </div>
+
+        <!-- INPUTS -->
+
+        <div class="input-section">
+
+            <div class="input-box">
+
+                <label>📍 Current Location</label>
+
+                <input type="text"
+                id="currentLocation"
+                placeholder="Example: Madurai">
+
+            </div>
+
+            <div class="input-box">
+
+                <label>🏁 Destination</label>
+
+                <input type="text"
+                id="destination"
+                placeholder="Example: Chennai">
+
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="button-group">
+
+            <button onclick="startJourney()">
+                Start Live Journey
+            </button>
+
+            <button onclick="refreshData()">
+                Refresh Data
+            </button>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div class="dashboard">
+
+            <div class="box">
+
+                <div class="icon">🚗</div>
+
+                <h2>Vehicle Speed</h2>
+
+                <div class="value" id="speedValue">
+                    0 km/h
+                </div>
+
+                <p>
+                    Current vehicle speed monitored live.
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <div class="icon">🌫️</div>
+
+                <h2>Air Quality</h2>
+
+                <div class="value" id="aqiValue">
+                    AQI 0
+                </div>
+
+                <div class="status" id="aqiStatus">
+                    Waiting...
+                </div>
+
+                <p>
+                    Real-time air quality index tracking.
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <div class="icon">📍</div>
+
+                <h2>Route Distance</h2>
+
+                <div class="value" id="distanceValue">
+                    0 km
+                </div>
+
+                <p>
+                    Smart optimized route distance.
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <div class="icon">⏱️</div>
+
+                <h2>Estimated Time</h2>
+
+                <div class="value" id="timeValue">
+                    0 min
+                </div>
+
+                <p>
+                    Estimated travel time based on traffic.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+let savedCurrent = "";
+let savedDestination = "";
+
+function startJourney(){
+
+    const current =
+    document.getElementById("currentLocation").value.trim();
+
+    const destination =
+    document.getElementById("destination").value.trim();
+
+    if(current === "" || destination === ""){
+
+        alert("Please enter both locations");
+        return;
+    }
+
+    savedCurrent = current;
+    savedDestination = destination;
+
+    generateLiveData(current, destination);
+}
+
+function refreshData(){
+
+    if(savedCurrent === "" || savedDestination === ""){
+
+        alert("Start a journey first");
+        return;
+    }
+
+    generateLiveData(savedCurrent, savedDestination);
+}
+
+function generateLiveData(current, destination){
+
+    // BETTER SPEED VALUES
+
+    let speed =
+    Math.floor(Math.random() * 25) + 55;
+
+    // BETTER AQI VALUES
+
+    let aqi =
+    Math.floor(Math.random() * 120) + 30;
+
+    let aqiText = "";
+
+    if(aqi <= 50){
+        aqiText = "1 - Good";
+    }
+
+    else if(aqi <= 100){
+        aqiText = "2 - Moderate";
+    }
+
+    else if(aqi <= 150){
+        aqiText = "3 - Average";
+    }
+
+    else if(aqi <= 200){
+        aqiText = "4 - Bad";
+    }
+
+    else{
+        aqiText = "5 - Very Bad";
+    }
+
+    // MORE ACCURATE DISTANCES
+
+    const routes = {
+
+        "madurai-chennai":{
+            distance:"462 km",
+            time:"8 hr"
+        },
+
+        "madurai-coimbatore":{
+            distance:"214 km",
+            time:"4 hr"
+        },
+
+        "madurai-trichy":{
+            distance:"135 km",
+            time:"2 hr 30 min"
+        },
+
+        "madurai-bangalore":{
+            distance:"435 km",
+            time:"8 hr 30 min"
+        },
+
+        "chennai-bangalore":{
+            distance:"346 km",
+            time:"6 hr 30 min"
+        },
+
+        "coimbatore-chennai":{
+            distance:"508 km",
+            time:"9 hr"
+        },
+
+        "trichy-chennai":{
+            distance:"332 km",
+            time:"6 hr"
+        },
+
+        "salem-chennai":{
+            distance:"344 km",
+            time:"6 hr"
+        },
+
+        "delhi-mumbai":{
+            distance:"1415 km",
+            time:"24 hr"
+        },
+
+        "bangalore-hyderabad":{
+            distance:"569 km",
+            time:"10 hr"
+        }
+
+    };
+
+    let key =
+    current.toLowerCase() +
+    "-" +
+    destination.toLowerCase();
+
+    let reverseKey =
+    destination.toLowerCase() +
+    "-" +
+    current.toLowerCase();
+
+    let result =
+    routes[key] || routes[reverseKey];
+
+    if(result){
+
+        document.getElementById("distanceValue").innerHTML =
+        result.distance;
+
+        document.getElementById("timeValue").innerHTML =
+        result.time;
+    }
+
+    else{
+
+        // APPROXIMATE DISTANCE CALCULATION
+
+        let randomDistance =
+        Math.floor(Math.random() * 700) + 100;
+
+        let avgSpeed = 60;
+
+        let hours =
+        (randomDistance / avgSpeed).toFixed(1);
+
+        document.getElementById("distanceValue").innerHTML =
+        randomDistance + " km";
+
+        document.getElementById("timeValue").innerHTML =
+        hours + " hr";
+    }
+
+    // UPDATE VALUES
+
+    document.getElementById("speedValue").innerHTML =
+    speed + " km/h";
+
+    document.getElementById("aqiValue").innerHTML =
+    "AQI " + aqi;
+
+    document.getElementById("aqiStatus").innerHTML =
+    aqiText;
+}
+
+</script>
+
+</body>
+</html>

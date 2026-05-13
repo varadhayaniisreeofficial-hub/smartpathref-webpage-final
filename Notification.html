@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Path - Real Time Tracking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f4f7ff;
+    overflow-x:hidden;
+    color:#222;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 6%;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    z-index:1000;
+
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(14px);
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:36px;
+    font-weight:700;
+
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#333;
+    font-size:15px;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:#7b2cbf;
+}
+
+/* HERO */
+
+.hero{
+    padding-top:140px;
+    padding-bottom:60px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+    color:#111827;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,#ff4d6d,#7b2cbf,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    max-width:900px;
+    margin:auto;
+    color:#555;
+    line-height:1.9;
+    font-size:18px;
+}
+
+/* MAP */
+
+.map-section{
+    width:90%;
+    margin:auto;
+    margin-top:40px;
+}
+
+#map{
+    width:100%;
+    height:500px;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    width:90%;
+    margin:70px auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.card{
+    background:white;
+
+    padding:35px;
+
+    border-radius:28px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:15px;
+    color:#7b2cbf;
+}
+
+.value{
+    font-size:42px;
+    font-weight:700;
+
+    margin-top:10px;
+
+    background:linear-gradient(90deg,#ff4d6d,#3a86ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.card p{
+    margin-top:12px;
+    color:#555;
+    line-height:1.8;
+}
+
+/* ALERTS */
+
+.alert{
+    margin-top:18px;
+
+    padding:14px;
+
+    border-radius:16px;
+
+    color:white;
+
+    font-weight:500;
+}
+
+.red{
+    background:#ef4444;
+}
+
+.orange{
+    background:#f59e0b;
+}
+
+.green{
+    background:#10b981;
+}
+
+/* FOOTER */
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+footer p{
+    color:#d1d5db;
+    margin:10px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    #map{
+        height:350px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        Smart Path
+    </div>
+
+    <ul>
+
+        <li><a href="home.html">Home</a></li>
+
+        <li><a href="login.html">Login</a></li>
+
+        <li><a href="Dashboard.html">Dashboard</a></li>
+
+        <li><a href="Location.html">Location</a></li>
+
+        <li><a href="Settings.html">Settings</a></li>
+
+        <li><a href="Notification.html">Notification</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>
+        Real-Time
+        <span>Location Tracking</span>
+    </h1>
+
+    <p>
+        Smart Path intelligently tracks live location,
+        driving behavior, fuel efficiency,
+        environmental conditions and traffic safety
+        using smart mobility intelligence.
+    </p>
+
+</section>
+
+<!-- MAP -->
+
+<section class="map-section">
+
+    <div id="map"></div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard">
+
+    <div class="card">
+
+        <h3>📍 Current Location</h3>
+
+        <div class="value" id="locationText">
+            Waiting...
+        </div>
+
+        <p>
+            Live GPS location tracking enabled.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🚗 Driving Score</h3>
+
+        <div class="value" id="score">
+            100
+        </div>
+
+        <p>
+            Based on safe driving and overspeed monitoring.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📅 Monthly Report</h3>
+
+        <div class="value" id="monthlyTrips">
+            0 Trips
+        </div>
+
+        <p id="monthlyDetails">
+            Distance : 0 km
+            <br>
+            Driving Time : 0 hrs
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🛣️ Distance Traveled</h3>
+
+        <div class="value" id="distance">
+            0 km
+        </div>
+
+        <p>
+            Total distance tracked live.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>⛽ Fuel Efficiency</h3>
+
+        <div class="value" id="fuel">
+            0 km/l
+        </div>
+
+        <p>
+            Estimated based on live driving conditions.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h3>⚠️ Smart Alerts</h3>
+
+        <div class="alert orange" id="trafficAlert">
+            Checking traffic...
+        </div>
+
+        <div class="alert green" id="speedAlert">
+            Monitoring speed...
+        </div>
+
+        <div class="alert green" id="aqiAlert">
+            AQI loading...
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Smart Path. All rights reserved.
+    </p>
+
+    <p>
+        Smart mobility intelligence for cleaner and safer journeys.
+    </p>
+
+</footer>
+
+<!-- LEAFLET -->
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+/* =========================
+   MAP INITIALIZATION
+========================= */
+
+let map = L.map('map').setView([13.0827,80.2707],13);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+    attribution:'© OpenStreetMap'
+}).addTo(map);
+
+/* USER MARKER */
+
+let marker = L.marker([13.0827,80.2707]).addTo(map);
+
+/* VARIABLES */
+
+let totalDistance = 0;
+
+let previousLat = null;
+let previousLng = null;
+
+/* GET LIVE ADDRESS */
+
+async function getLocationName(lat,lng){
+
+    try{
+
+        const response = await fetch(
+
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`
+
+        );
+
+        const data = await response.json();
+
+        if(data.address){
+
+            let road =
+            data.address.road || "";
+
+            let area =
+            data.address.suburb ||
+            data.address.village ||
+            data.address.town ||
+            "";
+
+            let city =
+            data.address.city ||
+            data.address.state_district ||
+            "";
+
+            let country =
+            data.address.country || "";
+
+            return `
+                ${road}<br>
+                ${area}<br>
+                ${city}, ${country}
+            `;
+
+        }else{
+
+            return lat.toFixed(5) + ", " + lng.toFixed(5);
+        }
+
+    }catch(error){
+
+        return lat.toFixed(5) + ", " + lng.toFixed(5);
+    }
+
+}
+
+/* DISTANCE */
+
+function calculateDistance(lat1,lon1,lat2,lon2){
+
+    const R = 6371;
+
+    const dLat =
+    (lat2-lat1) * Math.PI/180;
+
+    const dLon =
+    (lon2-lon1) * Math.PI/180;
+
+    const a =
+
+        Math.sin(dLat/2) *
+        Math.sin(dLat/2) +
+
+        Math.cos(lat1*Math.PI/180) *
+        Math.cos(lat2*Math.PI/180) *
+
+        Math.sin(dLon/2) *
+        Math.sin(dLon/2);
+
+    const c =
+    2 *
+    Math.atan2(
+        Math.sqrt(a),
+        Math.sqrt(1-a)
+    );
+
+    return R * c;
+}
+
+/* UPDATE DASHBOARD */
+
+async function updateDashboard(lat,lng,speed){
+
+    /* GET PLACE NAME */
+
+    const place =
+    await getLocationName(lat,lng);
+
+    document.getElementById(
+        "locationText"
+    ).innerHTML = place;
+
+    /* MAP */
+
+    map.setView([lat,lng],17);
+
+    marker.setLatLng([lat,lng]);
+
+    /* POPUP */
+
+    marker.bindPopup(
+        "<b>Your Live Location</b><br>" + place
+    ).openPopup();
+
+    /* DISTANCE */
+
+    if(previousLat !== null){
+
+        let distance =
+        calculateDistance(
+            previousLat,
+            previousLng,
+            lat,
+            lng
+        );
+
+        totalDistance += distance;
+
+        document.getElementById(
+            "distance"
+        ).innerHTML =
+
+        totalDistance.toFixed(2) + " km";
+    }
+
+    previousLat = lat;
+    previousLng = lng;
+
+    /* SPEED */
+
+    let speedKmh = speed;
+
+    if(speedKmh === null || isNaN(speedKmh)){
+
+        speedKmh = 0;
+    }
+
+    /* DRIVING SCORE */
+
+    let score = 100;
+
+    if(speedKmh > 80){
+
+        score = 70;
+
+        document.getElementById(
+            "speedAlert"
+        ).innerHTML =
+
+        "⚠️ Overspeed Warning : " +
+        speedKmh.toFixed(0) +
+        " km/h";
+
+        document.getElementById(
+            "speedAlert"
+        ).className = "alert red";
+
+    }else{
+
+        document.getElementById(
+            "speedAlert"
+        ).innerHTML =
+
+        "✅ Safe Driving";
+
+        document.getElementById(
+            "speedAlert"
+        ).className = "alert green";
+    }
+
+    document.getElementById(
+        "score"
+    ).innerHTML = score;
+
+    /* FUEL */
+
+    let fuel =
+    (20 - (speedKmh / 12));
+
+    if(fuel < 5){
+
+        fuel = 5;
+    }
+
+    document.getElementById(
+        "fuel"
+    ).innerHTML =
+
+    fuel.toFixed(1) + " km/l";
+}
+
+/* LIVE TRACKING */
+
+function startTracking(){
+
+    if(navigator.geolocation){
+
+        alert(
+            "Allow location access for real-time tracking."
+        );
+
+        navigator.geolocation.watchPosition(
+
+            function(position){
+
+                const lat =
+                position.coords.latitude;
+
+                const lng =
+                position.coords.longitude;
+
+                let speed =
+                position.coords.speed;
+
+                if(speed === null){
+
+                    speed = 0;
+
+                }else{
+
+                    speed = speed * 3.6;
+                }
+
+                updateDashboard(
+                    lat,
+                    lng,
+                    speed
+                );
+
+            },
+
+            function(error){
+
+                alert(
+                    "Unable to access location."
+                );
+
+            },
+
+            {
+                enableHighAccuracy:true,
+                maximumAge:0,
+                timeout:10000
+            }
+
+        );
+
+    }else{
+
+        alert(
+            "Geolocation not supported."
+        );
+    }
+}
+
+/* START */
+
+startTracking();
+
+</script>
+
+</body>
+</html>
