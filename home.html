@@ -231,6 +231,40 @@ nav ul li a:hover{
     color:white;
 }
 
+/* ================= WHATSAPP BUTTON ================= */
+
+.whatsapp-btn{
+
+    padding:16px 38px;
+
+    border:none;
+
+    border-radius:60px;
+
+    background:#25D366;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 12px 30px rgba(37,211,102,0.25);
+
+}
+
+.whatsapp-btn:hover{
+
+    transform:translateY(-5px) scale(1.04);
+
+    background:#1ebe5d;
+
+}
+
 /* ================= STATS ================= */
 
 .stats{
@@ -412,14 +446,8 @@ footer p{
     flex-wrap:wrap;
 }
 
-.footer-links a{
-    text-decoration:none;
+.footer-links span{
     color:#ff4d6d;
-    transition:0.3s;
-}
-
-.footer-links a:hover{
-    color:#3a86ff;
 }
 
 /* ================= MOBILE ================= */
@@ -446,7 +474,8 @@ footer p{
     }
 
     .primary-btn,
-    .secondary-btn{
+    .secondary-btn,
+    .whatsapp-btn{
         width:100%;
         max-width:280px;
     }
@@ -473,7 +502,7 @@ footer p{
 
     <ul>
         <li><a href="home.html">Home</a></li>
-         <li><a href="login.html">Login</a></li>
+        <li><a href="login.html">Login</a></li>
         <li><a href="Dashboard.html">Dashboard</a></li>
         <li><a href="Location.html">Location</a></li>
         <li><a href="Settings.html">Settings</a></li>
@@ -515,6 +544,16 @@ footer p{
 
                 <button class="secondary-btn">
                     Explore Features
+                </button>
+
+            </a>
+
+            <!-- WhatsApp Button -->
+
+            <a href="https://wa.me/918610942492" target="_blank">
+
+                <button class="whatsapp-btn">
+                    WhatsApp
                 </button>
 
             </a>
@@ -649,17 +688,18 @@ footer p{
 
     <div class="footer-links">
 
-    <span>Smart Navigation</span>
+        <span>Smart Navigation</span>
 
-    <span>Live Route Intelligence</span>
+        <span>Live Route Intelligence</span>
 
-    <span>Real-Time Monitoring</span>
+        <span>Real-Time Monitoring</span>
 
-    <span>Safer Mobility</span>
+        <span>Safer Mobility</span>
 
-    <span>Sustainable Travel</span>
+        <span>Sustainable Travel</span>
 
-</div>
+    </div>
+
 </footer>
 
 </body>
